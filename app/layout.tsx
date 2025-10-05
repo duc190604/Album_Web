@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import "antd/dist/reset.css";
 import "./globals.css";
+import Navbar from "@/components/Layout/Navbar";
+import QueryProviders from "@/providers/QueryProvider";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +28,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="h-full">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white h-full`}
       >
-        {children}
+        <div className="w-full h-screen bg-white flex overflow-hidden">
+          <Navbar />
+          <div className="flex flex-col flex-1">
+            <header className="w-full h-15 bg-white z-50 flex items-center border-b border-gray-200"></header>
+            <div className="flex-1 bg-gray-100 overflow-auto pb-4">
+              <QueryProviders>
+                <AntdRegistry>{children}</AntdRegistry>
+              </QueryProviders>
+            </div>
+          </div>
+        </div>
       </body>
     </html>
   );
